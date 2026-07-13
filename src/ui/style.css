@@ -1,0 +1,292 @@
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/outfit';
+
+:root {
+  --ink: #f4efe6;
+  --ink-dim: rgba(244, 239, 230, 0.62);
+  --glass: rgba(16, 14, 12, 0.38);
+  --glass-line: rgba(244, 239, 230, 0.14);
+  --accent: #ffd98a;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Outfit Variable', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow: hidden; background: #0d1330; }
+
+body { font-family: var(--sans); color: var(--ink); }
+
+#app { position: fixed; inset: 0; }
+
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* film grain + vignette give the frame its "shot on glass" quality */
+#vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 108% 96% at 50% 46%, transparent 58%, rgba(8, 6, 10, 0.42) 100%);
+}
+#grain {
+  position: absolute; inset: -50%; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, 2%); }
+  100% { transform: translate(2%, -1%); }
+}
+
+/* ---- era plaque ------------------------------------------------------- */
+
+#plaque {
+  position: absolute; top: 34px; left: 42px; pointer-events: none;
+  animation: rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.plaque-era {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 560;
+  font-variation-settings: 'SOFT' 80, 'opsz' 60;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  transition: opacity 1.2s ease;
+}
+.plaque-sub {
+  margin-top: 2px;
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+#plaque.turning .plaque-era { opacity: 0; }
+
+/* ---- stats ------------------------------------------------------------- */
+
+#stats {
+  position: absolute; top: 40px; right: 42px;
+  display: flex; gap: 26px; pointer-events: none;
+  animation: rise 1.4s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.stat { text-align: right; }
+.stat-label {
+  display: block; font-size: 10.5px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--ink-dim);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.stat-value {
+  display: block; font-family: var(--serif); font-size: 21px; font-weight: 480;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- where the hands are ------------------------------------------------- */
+/* The stocks were the obvious thing to put here and they were the wrong thing: a town
+   with no failure states never starves, so a granary gauge reads full for 99% of the
+   arc. The split of the town's labour is the quantity that actually moves — and it is
+   the one that explains the bar at the bottom of the screen, because LETTERS is the
+   only row that turns the age. Same register as that bar: quiet, thin, tabular. */
+
+#labour {
+  position: absolute; top: 92px; right: 42px;
+  display: flex; flex-direction: column; gap: 6px;
+  pointer-events: none;
+  animation: rise 1.4s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#hand-head {
+  align-self: flex-end; margin-bottom: 1px;
+  font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-dim); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+#hand-count { color: var(--ink); }
+.hand { display: flex; align-items: center; justify-content: flex-end; gap: 11px; }
+.hand-label {
+  font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-dim); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.hand-track {
+  width: 74px; height: 3px; border-radius: 2px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+.hand-fill {
+  display: block; height: 100%; width: 0; border-radius: 2px;
+  transition: width 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+#hand-food { background: linear-gradient(90deg, #b8912f, #f2dc9c); }
+#hand-wood { background: linear-gradient(90deg, #6f4f33, #c2916a); }
+#hand-frame { background: linear-gradient(90deg, #a3421c, #f08b4a); }
+/* the age bar's own colour, because this row is where the age bar comes from */
+#hand-think { background: linear-gradient(90deg, rgba(255, 217, 138, 0.5), var(--accent)); }
+
+/* ---- chronicle ---------------------------------------------------------- */
+
+#chronicle {
+  position: absolute; left: 42px; bottom: 108px; width: min(420px, 44vw);
+  display: flex; flex-direction: column-reverse; gap: 7px;
+  pointer-events: none;
+}
+.entry {
+  font-size: 14.5px; line-height: 1.45; color: var(--ink);
+  padding: 9px 14px 9px 16px;
+  background: var(--glass);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px 10px 10px 3px;
+  backdrop-filter: blur(10px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  animation: entry-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.entry.old { opacity: 0.45; }
+.entry.fading { opacity: 0; transition: opacity 2.5s ease; }
+/* the byline: the chronicle knows who was standing there */
+.entry .by {
+  display: block; margin-top: 4px;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); opacity: 0.78;
+}
+
+/* ---- the villager you are following -------------------------------------- */
+
+#villager {
+  position: absolute; left: 42px; bottom: 108px;
+  width: min(300px, 40vw);
+  padding: 13px 16px 14px;
+  background: var(--glass);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px 10px 10px 3px;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  opacity: 0; transform: translateX(-14px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#villager.show { opacity: 1; transform: none; }
+/* the chronicle lives here too: get out of its way while somebody is followed */
+#app.following #chronicle { opacity: 0; transition: opacity 0.4s ease; }
+.v-name {
+  font-family: var(--serif); font-size: 26px; font-weight: 560;
+  font-variation-settings: 'SOFT' 90, 'opsz' 40;
+  line-height: 1.1;
+}
+.v-trade {
+  margin-top: 3px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent);
+}
+.v-doing {
+  margin-top: 8px; font-size: 13.5px; line-height: 1.45;
+  color: var(--ink-dim);
+}
+@keyframes entry-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+#controls {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 42px 22px;
+  animation: rise 1.4s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+#speeds {
+  display: flex; gap: 2px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 999px; padding: 3px;
+  backdrop-filter: blur(12px);
+}
+.speed {
+  appearance: none; border: 0; background: transparent;
+  color: var(--ink-dim); font-family: var(--sans); font-size: 12.5px;
+  padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  transition: all 0.25s ease;
+}
+.speed:hover { color: var(--ink); }
+.speed.active { background: rgba(244, 239, 230, 0.16); color: var(--accent); }
+
+#progress-wrap {
+  flex: 1; max-width: 320px; height: 3px; border-radius: 2px;
+  background: rgba(244, 239, 230, 0.14);
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, rgba(255, 217, 138, 0.5), var(--accent));
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+#camera-hint {
+  margin-left: auto; font-size: 11.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-dim);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.6s ease;
+}
+
+/* ---- toast (era change / return) ------------------------------------------ */
+
+#toast {
+  position: absolute; left: 50%; top: 20%;
+  transform: translateX(-50%);
+  text-align: center; pointer-events: none; opacity: 0;
+}
+#toast.show { animation: toast 6.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast-kicker {
+  font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+.toast-title {
+  font-family: var(--serif); font-size: clamp(34px, 5vw, 58px); font-weight: 540;
+  font-variation-settings: 'SOFT' 90, 'opsz' 72;
+  text-shadow: 0 3px 34px rgba(0, 0, 0, 0.65);
+}
+.toast-sub {
+  margin-top: 8px; font-size: 14px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--ink-dim);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+@keyframes toast {
+  0% { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+#sound {
+  appearance: none; border: 1px solid var(--glass-line); background: var(--glass);
+  color: var(--ink-dim); font-size: 14px; line-height: 1;
+  width: 34px; height: 34px; border-radius: 999px; cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+#sound:hover { color: var(--ink); }
+#sound.on { color: var(--accent); }
+
+/* zen mode: after a while idle, the world is all that's left */
+#app.zen #plaque, #app.zen #stats, #app.zen #labour, #app.zen #chronicle,
+#app.zen #controls { opacity: 0; transition: opacity 2.4s ease; }
+#plaque, #stats, #labour, #chronicle, #controls { transition: opacity 0.7s ease; }
+
+/* photo mode: everything off, instantly */
+#app.photo #plaque, #app.photo #stats, #app.photo #labour, #app.photo #chronicle,
+#app.photo #controls, #app.photo #toast { opacity: 0 !important; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  #plaque { top: 22px; left: 22px; }
+  #stats { top: 26px; right: 22px; gap: 16px; }
+  #labour { top: 74px; right: 22px; }
+  #chronicle { left: 22px; bottom: 96px; }
+  #controls { padding: 12px 22px 16px; }
+  #camera-hint { display: none; }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1410" />
+    <title>terrarium — a civilization in a bottle</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="grain"></div>
+      <div id="vignette"></div>
+
+      <header id="plaque">
+        <div class="plaque-era" id="era-name">The Dawn</div>
+        <div class="plaque-sub">
+          <span id="era-epithet">before words, before fire</span>
+        </div>
+      </header>
+
+      <div id="stats">
+        <div class="stat"><span class="stat-label">souls</span><span class="stat-value" id="stat-pop">6</span></div>
+        <div class="stat"><span class="stat-label">year</span><span class="stat-value" id="stat-year">0</span></div>
+        <div class="stat"><span class="stat-label">season</span><span class="stat-value" id="stat-season">spring</span></div>
+      </div>
+
+      <div id="labour">
+        <div id="hand-head"><span id="hand-count">6</span> at work</div>
+        <div class="hand" title="the fields, the shore, the woods — what the town eats">
+          <span class="hand-label">fields</span>
+          <span class="hand-track"><span class="hand-fill" id="hand-food"></span></span>
+        </div>
+        <div class="hand" title="timber carried back from the grove — every frame in town was paid for out of it">
+          <span class="hand-label">woods</span>
+          <span class="hand-track"><span class="hand-fill" id="hand-wood"></span></span>
+        </div>
+        <div class="hand" title="hands on a frame — raising it, or putting it out">
+          <span class="hand-label">frames</span>
+          <span class="hand-track"><span class="hand-fill" id="hand-frame"></span></span>
+        </div>
+        <div class="hand" title="the square: arguing, counting, remembering. this is the only place the age comes from">
+          <span class="hand-label">letters</span>
+          <span class="hand-track"><span class="hand-fill" id="hand-think"></span></span>
+        </div>
+      </div>
+
+      <div id="chronicle"></div>
+
+      <div id="villager">
+        <div class="v-name" id="v-name"></div>
+        <div class="v-trade" id="v-trade"></div>
+        <div class="v-doing" id="v-doing"></div>
+      </div>
+
+      <footer id="controls">
+        <div id="speeds">
+          <button class="speed" data-speed="1">1×</button>
+          <button class="speed" data-speed="2">2×</button>
+          <button class="speed" data-speed="4">4×</button>
+          <button class="speed" data-speed="8">8×</button>
+          <button class="speed" data-speed="20">20×</button>
+        </div>
+        <button id="sound" title="sound on/off">♪</button>
+        <div id="progress-wrap" title="progress toward the next age">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="camera-hint">drag to look · release to drift</div>
+      </footer>
+
+      <div id="toast"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
